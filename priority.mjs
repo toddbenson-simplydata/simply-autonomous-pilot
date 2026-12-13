@@ -3,7 +3,7 @@ export function rankReadyTasks(tasks) {
     .filter(task =>
       task.state === "ready" &&
       task.dependenciesMet === true &&
-      task.expectedValue > 0
+      Number.isFinite(task.expectedValue) && task.expectedValue > 0
     )
     .sort((a, b) =>
       b.expectedValue - a.expectedValue ||
