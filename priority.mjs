@@ -1,5 +1,13 @@
 export function rankReadyTasks(tasks) {
   return tasks
-    .filter(task=>task.state==="ready")
-    .sort((a,b)=>b.impact-a.impact);
+    .filter(task =>
+      task.state === "ready" &&
+      task.dependenciesMet === true &&
+      task.expectedValue > 0
+    )
+    .sort((a, b) =>
+      b.expectedValue - a.expectedValue ||
+      b.impact - a.impact ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+    );
 }
